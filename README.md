@@ -48,11 +48,10 @@ Edits made in the Grafana UI also take effect (`allowUiUpdates: true`), but rest
 ## Start / Stop
 
 ```bash
-cd ~/monitoring
-docker compose up -d      # start
-docker compose ps         # check status
-docker compose logs alloy # check collector logs
-docker compose down       # stop (volumes are kept)
+docker compose up -d       # start
+docker compose ps          # check status
+docker compose logs alloy  # check collector logs
+docker compose down        # stop (volumes are kept)
 ```
 
 Open Grafana at http://localhost:3000 (default account `admin` / `admin`, you'll be asked to change the password on first login).
