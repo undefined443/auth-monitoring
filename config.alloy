@@ -1,0 +1,31 @@
+local.file_match "auth" {
+  path_targets = [{
+    __path__ = "/var/log/auth.log",
+    job      = "auth",
+  }]
+}
+
+loki.source.file "auth" {
+  targets    = local.file_match.auth.targets
+  forward_to = [loki.process.auth.receiver]
+}
+
+loki.process "auth" {
+  stage.regex {
+    expression = ".*(?P<program>sudo|sshd|su)(\\[\\d+\\])?:\\s*(?P<message>.*)"
+  }
+
+  stage.labels {
+    values = {
+      program = "",
+    }
+  }
+
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
